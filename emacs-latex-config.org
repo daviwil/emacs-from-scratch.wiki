@@ -273,7 +273,7 @@ from the local bibliography.  This is set internally by
     (use-package ivy-bibtex
       :custom
       (bibtex-completion-bibliography
-            '("~/.emacs.d/ref.bib"))
+            '("~/ref.bib"))
       (bibtex-completion-library-path '("~/papers"))
       (bibtex-completion-cite-prompt-for-optional-arguments nil)
       (bibtex-completion-cite-default-as-initial-input t)
@@ -285,7 +285,7 @@ from the local bibliography.  This is set internally by
 #+begin_src emacs-lisp
       (use-package org-ref
       :custom
-      (org-ref-default-bibliography "~/.emacs.d/ref.bib")
+      (org-ref-default-bibliography "~/ref.bib")
       (org-ref-pdf-directory "~/papers")
       (org-ref-completion-library 'org-ref-ivy-cite)
       :config
