@@ -1,1 +1,1 @@
-Add your Emacs Lisp hacks here!  Don't forget to add your Name and/or GitHub username :)
+Add your Emacs Lisp hacks here!  Don't forget to add your name and/or GitHub username :)
