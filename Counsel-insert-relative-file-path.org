@@ -18,7 +18,7 @@ source: [[https://emacs.stackexchange.com/questions/39105/insert-file-path-via-c
 
 
 
-**
+** 
 Recommended keybinding and counsel setting
 
 #+begin_src emacs-lisp
