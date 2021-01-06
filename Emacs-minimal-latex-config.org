@@ -1,5 +1,4 @@
 #+startup: overview
-* Emacs minimal config for latex
 ** Packages and config
 *** straight
 #+begin_src emacs-lisp
