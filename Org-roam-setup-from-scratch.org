@@ -1,5 +1,5 @@
 * straight.el installation
-[[https://github.com/raxod502/straight.el][straight.el]] is package manager that we will use instead of default emacs package manager
+We will use [[https://github.com/raxod502/straight.el][straight.el]] package manager instead of default emacs package manager
 #+begin_src emacs-lisp
 (defvar bootstrap-version)
 (let ((bootstrap-file
