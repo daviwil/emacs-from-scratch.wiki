@@ -129,14 +129,8 @@ for proper working of evil keybindings
     :custom
     (olivetti-body-width 100)
     (org-imenu-depth 4)
-    (org-format-latex-options (plist-put org-format-latex-options :scale 1.0))
     :config
     (setq org-ellipsis " ▾")
-    ;; https://www.reddit.com/r/emacs/comments/55zk2d/adjust_the_size_of_pictures_to_be_shown_inside/
-    (setq org-image-actual-width (/ (display-pixel-width) 5))
-    ;; https://emacs.stackexchange.com/questions/38184/org-mode-ignore-heading-when-exporting-to-latex
-    (require 'ox-extra)
-    (ox-extras-activate '(ignore-headlines))
     )
 #+end_src
 ** org roam
