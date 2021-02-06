@@ -144,7 +144,7 @@ for proper working of evil keybindings
     )
 #+end_src
 ** org roam
-Assumed ~ ~/.org-roam~ as ~org-roam-directory~ and ~index.org~ in it is the index file
+Assumed ~\~/.org-roam~ as ~org-roam-directory~ and ~index.org~ in it is the index file
 *** main
 #+begin_src emacs-lisp
   (use-package org-roam
