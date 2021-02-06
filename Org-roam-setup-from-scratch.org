@@ -196,7 +196,7 @@ Following local org-roam-mode is defined so that org-roam keybinding is valid on
                map)
     :group 'org-roam
     :require 'org-roam
-    (when my-org-roam-mode
+    (when my/local-org-roam-mode
       (message "Local keybindings for Org Roam enabled")))
 #+end_src
 
