@@ -269,15 +269,15 @@ Add following to the ~ ~/.org-roam/.dir-local.el~ file
 * Migration from vimwiki to org-roam
 
 | Vimwiki keybind  | Vimwiki function description                | corresponding org-roam/emacs function    | optional keybinding in emacs |
-| <Leader>ww       | Open default wiki index file.               | ~org-roam-jump-to-index~                 | ~SPC-r-h~                    |
-| <Leader>wd       | Delete wiki file you are in.                | ~delete-file~                            | ~SPC-r-d~                    |
-| <Leader>wr       | Rename wiki file you are in.                | ~rename-file~                            | ~SPC-r-r~                    |
+| <Leader>ww       | Open default wiki index file.               | ~org-roam-jump-to-index~                 | ~SPC r h~                    |
+| <Leader>wd       | Delete wiki file you are in.                | ~delete-file~                            | ~SPC r d~                    |
+| <Leader>wr       | Rename wiki file you are in.                | ~rename-file~                            | ~SPC r r~                    |
 | <Enter>          | Follow/Create wiki link.                    | ~my/org-roam-link-word-at-point~         | ~RET~                        |
 | <Shift-Enter>    | Split and follow/create wiki link.          | window management can be done separately | NA                           |
 | <Ctrl-Enter>     | Vertical split and follow/create wiki link. | window management can be done separately |     NA                       |
-| <Backspace>      | Go back to parent(previous) wiki link.      | use switch-buffer                        | ~C-x-b~                      |
+| <Backspace>      | Go back to parent(previous) wiki link.      | use switch-buffer                        | ~C-x b~                      |
 | <Tab>            | Find next wiki link.                        | Will update                              |                              |
 | <Shift-Tab>      | Find previous wiki link.                    | Will update                              |                              |
-| :VimwikiAll2HTML | Convert all your wiki links to HTML.        | ~org-publish-current-project~            | ~SPC-e-p~                    |
+| :VimwikiAll2HTML | Convert all your wiki links to HTML.        | ~org-publish-current-project~            | ~SPC e p~                    |
 
 To use Follow link feature of ~vimwiki~ in ~org-roam~, one can use  ~C-c C-o~ (~org-open-at-point~) function. The ~my/org-roam-link-word-at-point~ can be modified further so that ~RET~ will do both function of making a link and following it. Will soon update this function.
