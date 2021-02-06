@@ -144,7 +144,7 @@ for proper working of evil keybindings
     )
 #+end_src
 ** org roam
-Assumed ~\~/.org-roam~ as ~org-roam-directory~ and ~index.org~ in it is the index file
+Assumed =~/.org-roam= as ~org-roam-directory~ and ~index.org~ in it is the index file
 *** main
 #+begin_src emacs-lisp
   (use-package org-roam
@@ -177,7 +177,7 @@ this function will be further modified so that it can closely replicate ~vimwiki
     (call-interactively #'org-roam-insert-immediate)))
 #+end_src
 
-Followiing local org-roam-mode is defined so that org-roam keybinding is valid only in org-roam-directory
+Following local org-roam-mode is defined so that org-roam keybinding is valid only in org-roam-directory
 #+begin_src emacs-lisp
   (define-minor-mode my/local-org-roam-mode
     "Local version of `org-roam-mode'.
@@ -195,7 +195,7 @@ Followiing local org-roam-mode is defined so that org-roam keybinding is valid o
 
 * Keybinding
 [[https://www.masteringemacs.org/article/mastering-key-bindings-emacs][mastering emacs]] tips for setting emacs keybinding\\
-We will use general.el package for our keybinding
+We will use ~general.el~ package for our keybinding
 ** [[https://github.com/noctuid/general.el][General]] setup
 #+begin_src emacs-lisp
 (use-package general
@@ -235,7 +235,7 @@ We will use general.el package for our keybinding
 #+end_src
 
 * ~.dir-local.el~ for org-roam-directory
-Add following to the ~\~/.org-roam/.dir-local.el~ file
+Add following to the =~/.org-roam/.dir-local.el= file
 #+begin_src emacs-lisp
 ;; for exporting all org-roam notes as light html project
   ((nil . ((eval .
