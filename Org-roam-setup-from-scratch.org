@@ -235,7 +235,7 @@ We will use general.el package for our keybinding
 #+end_src
 
 * ~.dir-local.el~ for org-roam-directory
-Add following to the ~ ~/.org-roam/.dir-local.el~ file
+Add following to the ~\~/.org-roam/.dir-local.el~ file
 #+begin_src emacs-lisp
 ;; for exporting all org-roam notes as light html project
   ((nil . ((eval .
