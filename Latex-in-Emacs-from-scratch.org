@@ -2,7 +2,6 @@
 ** Packages and config
 *** straight
 #+begin_src emacs-lisp
-;; straight package
 (defvar bootstrap-version)
 (let ((bootstrap-file
        (expand-file-name "straight/repos/straight.el/bootstrap.el" user-emacs-directory))
@@ -23,9 +22,6 @@
 *** evil
 
 #+begin_src emacs-lisp
-    ;;
-    ;; Evil setting
-    ;;
     (use-package evil
       :init
       (setq evil-toggle-key "C-<f1>")
