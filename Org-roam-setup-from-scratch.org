@@ -175,6 +175,13 @@ this function will be further modified so that it can closely replicate ~vimwiki
     (re-search-backward "\\b")
     (mark-word)
     (call-interactively #'org-roam-insert-immediate)))
+
+(defun my/org-roam-open-or-link-at-point ()
+  (interactive)
+  (let ((context (org-element-context)))
+    (if (equal (car context) 'link)
+        (org-open-at-point)
+        (my/org-roam-link-word-at-point))))
 #+end_src
 
 Following local org-roam-mode is defined so that org-roam keybinding is valid only in org-roam-directory
@@ -231,7 +238,7 @@ We will use ~general.el~ package for our keybinding
        "rb" 'org-roam
        )
 ;; rebind enter key in normal mode to my/org-roam-link-word-at-point
-  (define-key my/local-org-roam-mode-map  [remap evil-ret] 'my/org-roam-link-word-at-point)
+  (define-key my/local-org-roam-mode-map  [remap evil-ret] 'my/org-roam-open-or-link-at-point)
 #+end_src
 
 * ~.dir-local.el~ for org-roam-directory
@@ -272,7 +279,7 @@ Add following to the =~/.org-roam/.dir-local.el= file
 | <Leader>ww       | Open default wiki index file.               | ~org-roam-jump-to-index~                 | ~SPC r h~                    |
 | <Leader>wd       | Delete wiki file you are in.                | ~delete-file~                            | ~SPC r d~                    |
 | <Leader>wr       | Rename wiki file you are in.                | ~rename-file~                            | ~SPC r r~                    |
-| <Enter>          | Follow/Create wiki link.                    | ~my/org-roam-link-word-at-point~         | ~RET~                        |
+| <Enter>          | Follow/Create wiki link.                    | ~my/org-roam-open-or-link-at-point~      | ~RET~                        |
 | <Shift-Enter>    | Split and follow/create wiki link.          | window management can be done separately | NA                           |
 | <Ctrl-Enter>     | Vertical split and follow/create wiki link. | window management can be done separately |     NA                       |
 | <Backspace>      | Go back to parent(previous) wiki link.      | use switch-buffer                        | ~C-x b~                      |
@@ -280,4 +287,4 @@ Add following to the =~/.org-roam/.dir-local.el= file
 | <Shift-Tab>      | Find previous wiki link.                    | Will update                              |                              |
 | :VimwikiAll2HTML | Convert all your wiki links to HTML.        | ~org-publish-current-project~            | ~SPC e p~                    |
 
-To use Follow link feature of ~vimwiki~ in ~org-roam~, one can use  ~C-c C-o~ (~org-open-at-point~) function. The ~my/org-roam-link-word-at-point~ can be modified further so that ~RET~ will do both function of making a link and following it. Will soon update this function.
+To use Follow link feature of ~vimwiki~ in ~org-roam~, one can use  ~C-c C-o~ (~org-open-at-point~) function. The ~my/org-roam-open-or-link-at-point~ can be modified further so that ~RET~ can make link word out of region selected. Will soon update this function.
