@@ -287,4 +287,8 @@ Add following to the =~/.org-roam/.dir-local.el= file
 | <Shift-Tab>      | Find previous wiki link.                    | Will update                              |                              |
 | :VimwikiAll2HTML | Convert all your wiki links to HTML.        | ~org-publish-current-project~            | ~SPC e p~                    |
 
-To use Follow link feature of ~vimwiki~ in ~org-roam~, one can use  ~C-c C-o~ (~org-open-at-point~) function. The ~my/org-roam-open-or-link-at-point~ can be modified further so that ~RET~ can make link word out of region selected. Will soon update this function.
+To use Follow link feature of ~vimwiki~ in ~org-roam~, one can use  ~C-c C-o~ (~org-open-at-point~) function.\\
+TODO : The ~my/org-roam-open-or-link-at-point~ can be modified further so that ~RET~ can make link word out of region selected. Will soon update this function.
+
+* Workflow
+TODO
