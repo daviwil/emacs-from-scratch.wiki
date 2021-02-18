@@ -392,7 +392,7 @@ You can use ~M-x pyvenv-activate~ to activate specific venv \\
                   (setq python-shell-interpreter (concat pyvenv-virtual-env "bin/python")))))
     (setq pyvenv-post-deactivate-hooks
           (list (lambda ()
-                  (setq python-shell-interpreter "python")))))
+                  (setq python-shell-interpreter "python3")))))
 
 #+end_src
 
