@@ -344,7 +344,7 @@ Provides an even nicer UI on top of lsp-mode using Treemacs\\
 * Python configuration
 [[https://github.com/daviwil/emacs-from-scratch/blob/master/show-notes/Emacs-IDE-02.org][efs series notes]]\\
 
-https://ddavis.io/posts/emacs-python-lsp/\\
+[[https://ddavis.io/posts/emacs-python-lsp]]\\
 
 some options are
 
@@ -372,9 +372,9 @@ Assuming venvs are installed here =~/.venvs=\\
 
 Learn about setting python virtual env below\\
 
-https://blog.fredrikmeyer.net/2020/08/26/emacs-python-venv.html\\
+[[https://blog.fredrikmeyer.net/2020/08/26/emacs-python-venv.html]]\\
 
-https://ddavis.io/posts/emacs-python-lsp\\
+[[https://ddavis.io/posts/emacs-python-lsp]]\\
 
 You can use ~M-x pyvenv-activate~ to activate specific venv \\
 
