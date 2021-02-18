@@ -514,8 +514,8 @@ Some useful commands to setup virtualenv\\
 - installation
 
 #+begin_src
-$ pip install virtualenv
-$ pip list
+$ pip3 install virtualenv
+$ pip3 list
 $ mkdir ~/.venvs
 $ cd ~/.venvs
 #+end_src
