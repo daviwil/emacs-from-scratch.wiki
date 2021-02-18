@@ -487,7 +487,7 @@ So, ~foo_env~ will be set using ~pyvenv-workon~ variable using ~.dir-locals.el~ 
 
 *** .dir-locals.el
 #+begin_src emacs-lisp
-(python-mode . ((pyvenv-workon . "fooenv")))
+(python-mode . ((pyvenv-workon . "foo_env")))
 #+end_src
 
 *** pyrightconfig.json (optional)
