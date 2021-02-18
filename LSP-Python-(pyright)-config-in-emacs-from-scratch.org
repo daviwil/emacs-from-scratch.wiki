@@ -23,7 +23,9 @@ We will use ~straight.el~ to install packages
 
 ** Performance
 These options improve performance for lsp in emacs. Use ~M-x~ ~lsp-doctor~ in lsp-mode to investigate performance of your config.\\
+
 check lsp documentation at [[https://emacs-lsp.github.io/lsp-mode/page/performance/][lsp performace]] \\
+
 #+begin_src emacs-lisp
 ;; The default is 800 kilobytes.  Measured in bytes.
 (setq gc-cons-threshold (* 100 1024 1024)) ;; 100 MB
@@ -31,8 +33,12 @@ check lsp documentation at [[https://emacs-lsp.github.io/lsp-mode/page/performan
 #+end_src
 
 ** No littering
-keep clean =~/.emacs.d= folder. Check ~lsp~ files in =~/.emacs.d/var/lsp/*=
-you can delete/modify this folder to hard reset lsp configuration in emacs.
+Keep clean =~/.emacs.d= folder. 
+
+Check ~lsp~ files in =~/.emacs.d/var/lsp/*=.
+
+You can delete/modify this folder to hard reset lsp configuration in emacs.
+
 [[https://github.com/daviwil/emacs-from-scratch/blob/master/Emacs.org#keep-folders-clean][taken from EFS]] \\
 
 #+begin_src emacs-lisp
@@ -78,7 +84,8 @@ evil mode [[https://evil.readthedocs.io/en/latest/overview.html#installation-via
 #+end_src
 
 ** evil-nerd-commentor
-Use ~M-/~ for comment/uncomment
+Use ~M-/~ for comment/uncomment.
+
 [[https://github.com/redguardtoo/evil-nerd-commenter][source]]
 #+begin_src emacs-lisp
   (use-package evil-nerd-commenter
@@ -113,7 +120,7 @@ Use ~M-/~ for comment/uncomment
 #+end_src
 
 ** ivy-misc
-https://github.com/Yevgnen/ivy-rich
+[[https://github.com/Yevgnen/ivy-rich]]
 #+begin_src emacs-lisp
   (use-package ivy-xref
     :init
@@ -258,10 +265,15 @@ https://github.com/Yevgnen/ivy-rich
 * Lsp mode
 ** lsp-mode
 [[https://github.com/daviwil/dotfiles/blob/master/Emacs.org#language-server-support][EFS notes]] \\
+
 Nice article about main features of emacs lsp-mode ([[https://emacs-lsp.github.io/lsp-mode/page/main-features/][source)]] \\
+
 EFS video [[https://github.com/daviwil/emacs-from-scratch/blob/master/show-notes/Emacs-08.org][notes]]\\
+
 java specific lsp [[https://github.com/neppramod/java_emacs/blob/master/emacs-configuration.org][setting]] to learn how to setup lsp in emacs\\
+
 Nice article to switch on/off certain features of lsp ([[https://emacs-lsp.github.io/lsp-mode/tutorials/how-to-turn-off/][source)]] \\
+
 #+begin_src emacs-lisp
   (use-package lsp-mode
     :commands (lsp lsp-deferred)
@@ -281,10 +293,15 @@ Nice article to switch on/off certain features of lsp ([[https://emacs-lsp.githu
 
 ** lsp-ivy
 [[https://github.com/emacs-lsp/lsp-ivy][source github]]\\
+
 lsp-ivy integrates Ivy with lsp-mode to make it easy to search for things by name in your code. When you run these commands, a prompt will appear in the minibuffer allowing you to type part of the name of a symbol in your code. Results will be populated in the minibuffer so that you can find what you’re looking for and jump to that location in the code upon selecting the result.\\
+
 Try these commands with ~M-x~:\\
+
     ~lsp-ivy-workspace-symbol~ - Search for a symbol name in the current project workspace\\
+
     ~lsp-ivy-global-workspace-symbol~ - Search for a symbol name in all active project workspaces\\
+
 #+begin_src emacs-lisp
   (use-package lsp-ivy
     :after lsp-mode
@@ -292,9 +309,12 @@ Try these commands with ~M-x~:\\
 #+end_src
 
 ** lsp-ui
-Documentation: https://emacs-lsp.github.io/lsp-ui/
+Documentation: [[https://emacs-lsp.github.io/lsp-ui/]]
+
 - ~lsp-ui-doc-focus-frame~ to enter the documentation frame to navigate and search around
+
 - ~lsp-ui-doc-unfocus-frame~ to leave documentation frame
+
 #+begin_src emacs-lisp
   (use-package lsp-ui
     :hook (lsp-mode . lsp-ui-mode)
@@ -308,9 +328,13 @@ Documentation: https://emacs-lsp.github.io/lsp-ui/
 
 ** lsp-treemacs
 Provides an even nicer UI on top of lsp-mode using Treemacs\\
+
 - ~lsp-treemacs-symbols~ - Show a tree view of the symbols in the current file
+
 - ~lsp-treemacs-references~ - Show a tree view for the references of the symbol under the cursor
+
 - ~lsp-treemacs-error-list~ - Show a tree view for the diagnostic messages in the project
+
 #+begin_src emacs-lisp
   (use-package lsp-treemacs
     :after (lsp-mode treemacs)
@@ -319,13 +343,20 @@ Provides an even nicer UI on top of lsp-mode using Treemacs\\
 
 * Python configuration
 [[https://github.com/daviwil/emacs-from-scratch/blob/master/show-notes/Emacs-IDE-02.org][efs series notes]]\\
+
 https://ddavis.io/posts/emacs-python-lsp/\\
+
 some options are
+
 - [[https://emacs-lsp.github.io/lsp-mode/page/lsp-pyls/][pyls]] Palantir
+
 - [[https://emacs-lsp.github.io/lsp-python-ms][microsoft]] now depreciated by MS
+
 - [[https://emacs-lsp.github.io/lsp-pyright][pyright]] also by Microsoft
+
 ** pyright
 [[https://emacs-lsp.github.io/lsp-pyright/#configuration][config]] \\
+
 #+begin_src emacs-lisp
   (use-package lsp-pyright
     :hook
@@ -336,11 +367,17 @@ some options are
 
 ** pyvenv
 Strongly recommend to use python virtualenv to python work properly in emacs.\\
+
 Assuming venvs are installed here =~/.venvs=\\
+
 Learn about setting python virtual env below\\
+
 https://blog.fredrikmeyer.net/2020/08/26/emacs-python-venv.html\\
-https://ddavis.io/posts/emacs-python-lsp/\\
+
+https://ddavis.io/posts/emacs-python-lsp\\
+
 You can use ~M-x pyvenv-activate~ to activate specific venv \\
+
 #+begin_src emacs-lisp
   (use-package pyvenv
     :ensure t
@@ -386,9 +423,13 @@ You can use ~M-x pyvenv-activate~ to activate specific venv \\
 
 * Keybinding
 Have a look at [[https://www.masteringemacs.org/article/mastering-key-bindings-emacs][mastering emacs]] tips for emacs keybinding.\\
+
 ~C-c <LETTER>~ and ~F5-F9~ are meant for user bindings.\\
+
 For package maintainers, ~C-c C-<ANY>~ or ~C-c <DIGIT>~ or ~C-c [{};:<>]~ are reserved for the major mode. Any other are reserved for minor modes, e.g. ~C-c @~ in =outline-minor-mode=. \\
+
 See ~(info "(elisp) Key Binding Conventions")~ for a more complete explanation for package maintainers. You, as a user, can of course use any key binding you like, but keep in mind that those bindings might conflict with the ones chosen by the package maintainer.\\
+
 ** General setup
 we will use general package ([[https://github.com/noctuid/general.el][source]]) for keybindings.
 #+begin_src emacs-lisp
@@ -439,8 +480,11 @@ fooproject
 #+end_src
 
 We assume =~/.venvs/foo_env= is the virtual environment you want to use for this project\\
+
 The =~/.venvs= folder is already set in ~pyvenv~ setting above.\\
+
 So, ~foo_env~ will be set using ~pyvenv-workon~ variable using ~.dir-locals.el~ file
+
 *** .dir-locals.el
 #+begin_src emacs-lisp
 (python-mode . ((pyvenv-workon . "fooenv")))
@@ -448,7 +492,9 @@ So, ~foo_env~ will be set using ~pyvenv-workon~ variable using ~.dir-locals.el~ 
 
 *** pyrightconfig.json (optional)
 You can using minimal expample as your pyrightconfig file
+
 Check following for more options ([[https://github.com/microsoft/pyright/blob/master/docs/configuration.md][source]])
+
 #+begin_src
 {
   "include": [
@@ -464,7 +510,9 @@ Check following for more options ([[https://github.com/microsoft/pyright/blob/ma
 
 * How to set python virtualenv
 Some useful commands to setup virtualenv\\
+
 - installation
+
 #+begin_src
 $ pip install virtualenv
 $ pip list
@@ -473,6 +521,7 @@ $ cd ~/.venvs
 #+end_src
 
 - create virtual environment
+
 #+begin_src
 $ virtualenv foo_env
 $ source foo_env/bin/activate
@@ -480,6 +529,7 @@ $ which python
 #+end_src
 
 - install packages in virtual env
+
 #+begin_src
 $ pip install numpy
 $ pip list
@@ -487,13 +537,17 @@ $ pip freeze --local > requirement.txt
 #+end_src
 
 - deactivate virtualenv
+
 #+begin_src 
 $ deactivate
 #+end_src
 
 - add pythonpath (~.pth~) to already existing virtulenv
+
 If you have external projects you want to include in the pythonpath of your virtualenv, checkout following,\\
-https://stackoverflow.com/a/47184788/237059
+
+[[https://stackoverflow.com/a/47184788/237059]]
+
 #+begin_src shell
 cd $(python -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())")
 echo some/library/path > some-library.pth
