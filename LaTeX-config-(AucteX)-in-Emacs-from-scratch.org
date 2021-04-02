@@ -77,7 +77,7 @@
 
 #+begin_src emacs-lisp
 (use-package company
-  :after lsp-mode
+  :straight (company :files (:defaults "icons"))
   :diminish company-mode
   :bind (:map company-active-map
           ("<tab>" . nil)
@@ -260,7 +260,6 @@ Check ~outshine-cycle~ for more options.
               )
         :hook
           (LaTeX-mode . olivetti-mode)
-          (LaTeX-mode . outline-minor-mode)
           (LaTeX-mode . TeX-PDF-mode)
           (LaTeX-mode . company-mode)
           (LaTeX-mode . flyspell-mode)
@@ -338,10 +337,10 @@ Check ~outshine-cycle~ for more options.
       "f"  '(LaTeX-fill-region :which-key "latex-fill-region")
       "SPC"  '(try/TeX-command-save-buffer-and-run-all :which-key "latex-save-run")
       "c"  '(try/ivy-bibtex-cite :which-key "ivy-cite")
-      "o"  'pdf-outline-toggle-subtree
       "i"   '(try/counsel-insert-file-path :which-key "insert-relative-filepath")
       "b" '(ivy-bibtex :which-key "ivy-bibtex")
       "t" '(tab-bar-switch-to-tab :which-key "tab-switch-name")
+   "o"  '(outshine-imenu :which-key "menu")
   )
 #+end_src
 
