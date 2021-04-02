@@ -342,6 +342,7 @@ Use ~SPC~ has leader key (in evil normal mode) for local latex mode keybindings
       "b" '(ivy-bibtex :which-key "ivy-bibtex")
       "t" '(tab-bar-switch-to-tab :which-key "tab-switch-name")
    "o"  '(outshine-imenu :which-key "menu")
+   "t"  '(outshine-cycle-buffer :which-key "fold-buffer")
   )
 #+end_src
 
