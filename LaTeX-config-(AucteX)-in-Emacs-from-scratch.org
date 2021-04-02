@@ -193,6 +193,41 @@ from the local bibliography.  This is set internally by
 #+end_src
 
 *** latex 
+**** folding/unfolding like org-mode
+Enable folding and unfolding sections just like org-mode (using ~TAB~) using [[https://github.com/alphapapa/outshine/issues/85][outshine]]
+
+Check ~outshine-cycle~ for more options.
+#+begin_src emacs-lisp
+(use-package outshine
+  :config
+(setq LaTeX-section-list '(
+                           ("part" 0)
+                           ("chapter" 1)
+                           ("section" 2)
+                           ("subsection" 3)
+                           ("subsubsection" 4)
+                           ("paragraph" 5)
+                           ("subparagraph" 6)
+                           ("begin" 7)
+                           )
+      )
+(add-hook 'LaTeX-mode-hook #'(lambda ()
+                               (outshine-mode 1)
+                               (setq outline-level #'LaTeX-outline-level)
+                               (setq outline-regexp (LaTeX-outline-regexp t))
+                               (setq outline-heading-alist
+                                     (mapcar (lambda (x)
+                                               (cons (concat "\\" (nth 0 x)) (nth 1 x)))
+                                             LaTeX-section-list))))
+
+  )
+
+    (general-define-key
+      :states '(normal visual)
+      :keymaps 'LaTeX-mode-map
+      "TAB"  '(outshine-cycle :which-key "outshine-cycle")
+  )
+#+end_src
 **** auctex
 [[https://people.umass.edu/weikaichen/post/emacs-academic-tools/][source: blog]]
 #+begin_src emacs-lisp
