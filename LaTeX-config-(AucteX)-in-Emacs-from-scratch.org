@@ -324,6 +324,7 @@ Check ~outshine-cycle~ for more options.
 #+end_src
 
 ** Keybinding
+Use ~SPC~ has leader key (in evil normal mode) for local latex mode keybindings
 #+begin_src emacs-lisp
 
 (use-package general
@@ -331,9 +332,9 @@ Check ~outshine-cycle~ for more options.
   (general-evil-setup t))
 
   (general-define-key
-    :states '(normal visual insert)
+    :states '(normal visual)
     :keymaps 'LaTeX-mode-map
-    :prefix "C-c"
+    :prefix "SPC"
       "f"  '(LaTeX-fill-region :which-key "latex-fill-region")
       "SPC"  '(try/TeX-command-save-buffer-and-run-all :which-key "latex-save-run")
       "c"  '(try/ivy-bibtex-cite :which-key "ivy-cite")
