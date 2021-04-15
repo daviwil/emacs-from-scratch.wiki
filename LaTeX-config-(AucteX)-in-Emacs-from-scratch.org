@@ -163,15 +163,13 @@ from the local bibliography.  This is set internally by
         (require 'company-reftex)
         (turn-on-reftex)
         (require 'company-auctex)
-        (company-auctex-init)
+        (require 'company-math)
     (append '(
                               (company-reftex-labels
                                 company-reftex-citations)
               (company-math-symbols-unicode company-math-symbols-latex company-latex-commands)
               (company-auctex-macros company-auctex-symbols company-auctex-environments)
               company-ispell
-              company-auctex-bibs
-              company-auctex-labels
               )
             company-backends)))
 
