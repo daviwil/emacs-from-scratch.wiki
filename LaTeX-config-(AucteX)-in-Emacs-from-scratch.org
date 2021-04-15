@@ -159,11 +159,12 @@ from the local bibliography.  This is set internally by
               :action 'ivy-bibtex-insert-citation)))
 
 (defun try/latex-mode-setup ()
-(setq-local company-backends
-        (require 'company-reftex)
+  (require 'company-reftex)
         (turn-on-reftex)
         (require 'company-auctex)
         (require 'company-math)
+(setq-local company-backends
+      
     (append '(
                               (company-reftex-labels
                                 company-reftex-citations)
