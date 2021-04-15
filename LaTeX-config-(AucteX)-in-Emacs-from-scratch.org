@@ -160,7 +160,13 @@ from the local bibliography.  This is set internally by
 
 (defun try/latex-mode-setup ()
 (setq-local company-backends
+        (require 'company-reftex)
+        (turn-on-reftex)
+        (require 'company-auctex)
+        (company-auctex-init)
     (append '(
+                              (company-reftex-labels
+                                company-reftex-citations)
               (company-math-symbols-unicode company-math-symbols-latex company-latex-commands)
               (company-auctex-macros company-auctex-symbols company-auctex-environments)
               company-ispell
@@ -237,6 +243,8 @@ Check ~outshine-cycle~ for more options.
       ;; company
       (use-package company-math)
       (use-package company-auctex)
+(use-package company-reftex)
+
 
       ;;  use cdlatex
       (use-package cdlatex)
